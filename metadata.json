@@ -1,0 +1,6 @@
+{
+  "name": "SPIDER V10",
+  "description": "Next-generation personal AI assistant featuring a custom 3D Spider Reactor, neural voice conversation, wake-word activation, persistent memory, web research, task orchestration, and Blender Builder Mode.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --spider-bg: #060709;
+  --spider-surface: #0D0F14;
+  --spider-surface-elevated: #14171F;
+  --spider-border: rgba(255, 255, 255, 0.08);
+  --spider-border-strong: rgba(255, 255, 255, 0.14);
+  --spider-accent: #E62429;
+  --spider-accent-soft: rgba(230, 36, 41, 0.14);
+  --spider-accent-glow: rgba(230, 36, 41, 0.38);
+  --spider-text: #E6E9EF;
+  --spider-text-muted: #8E95A4;
+  --spider-text-dim: #5D6472;
+  --font-display: 'Oxanium', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--spider-bg);
+    color: var(--spider-text);
+    font-family: var(--font-body);
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  input,
+  textarea {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+  }
+}
+
+@keyframes spider-hud-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.spider-hud-reveal {
+  animation: spider-hud-reveal 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spider-panel {
+  background: rgba(13, 15, 20, 0.92);
+  border: 1px solid var(--spider-border);
+}
+
+.spider-panel-elevated {
+  background: rgba(20, 23, 31, 0.94);
+  border: 1px solid var(--spider-border-strong);
+}
+
+.spider-grid-bg {
+  background-image:
+    radial-gradient(circle at 50% 42%, var(--spider-accent-soft) 0%, transparent 52%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  background-position: center center, -1px -1px, -1px -1px;
+}
+
+.spider-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.spider-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.spider-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+
+.spider-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+@keyframes spider-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.spider-fade-in {
+  animation: spider-fade-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spider-fade-in {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
