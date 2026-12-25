@@ -1,0 +1,7 @@
+
+{
+  "appId": "com.spider.ai.v10",
+  "appName": "SPIDER V10",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
